@@ -19,14 +19,9 @@ for cycle in range(1, 6):
     print(f"{'=' * 45}")
 
     for satellite in satellites:
-        telemetry_data = generate_telemetry()
-        satellite.update_telemetry(
-        telemetry_data["temperature"],
-        telemetry_data["battery"],
-        telemetry_data["solar_output"],
-        telemetry_data["signal_strength"]
-
-        )
+        telemetry_data = generate_telemetry(satellite)
+        satellite.update_telemetry(**telemetry_data)
+        
 
         health_report = evaluate_satellite_health(satellite)
 
