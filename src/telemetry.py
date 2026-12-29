@@ -37,3 +37,20 @@ def generate_telemetry(satellite):
         "solar_output" : round(solar_output , 1),
         "signal_strength" : round(signal_strength, 1)
     }
+
+def inject_fault(telemetry, fault_type):
+    injected_telemetry = telemetry.copy()
+
+    if fault_type == "OVERHEATING":
+        injected_telemetry["temperature"] = 47.0
+
+    elif fault_type == "LOW_BATTERY":
+        injected_telemetry["battery"] = 20.0
+
+    elif fault_type == "WEAK_SIGNAL":
+        injected_telemetry["signal_strength"] = 10.0
+
+    else:
+        raise ValueError("Unknown fault type")
+
+    return injected_telemetry

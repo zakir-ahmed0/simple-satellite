@@ -1,68 +1,128 @@
-# Simple Satellite
+# Simple Satellite — Satellite Telemetry & Fault Monitoring Simulator
 
-## Satellite Telemetry & Health Monitoring Simulator
+This is my first Python based Main Project to demonstrate my python skills  and so i have developed my first major python project which is a  satellite telemetry simulation project designed to explore software engineering concepts used in aerospace and embedded systems.
 
-**Status:** In Development
+The simulation models three satellites generating telemetry data, transmitting packets to a simulated ground station, detecting system faults and recording telemetry history.
 
-## Overview
+## Features
 
-Simple Satellite is a Python-based simulation of a
-satellite telemetry and health monitoring system.
+- **Satellite simulation:** Simulates three independent satellites with temperature, battery, solar output and signal strength readings.
+- **Telemetry generation:** Generates evolving telemetry readings across simulation cycles.
+- **Health monitoring:** Detects overheating and low-battery conditions.
+- **Fault injection:** Simulates overheating, low battery and weak signal scenarios.
+- **Fault management:** Registers, tracks and resolves active satellite faults.
+- **Packet communication:** Encodes telemetry into JSON packets and simulates transmission to a ground station.
+- **Data integrity:** Uses CRC32 checksums to detect accidental packet corruption.
+- **Ground station validation:** Checks packet structure, data types, telemetry ranges and sequence numbers.
+- **Communication monitoring:** Detects duplicate, out-of-order and missing packets.
+- **Persistent logging:** Records telemetry in CSV format and communication events in a timestamped log.
+- **Unit testing:** Includes 30 passing unit tests.
 
-The application aims to simulate sensor readings from
-multiple fictional satellites, evaluate their operating
-conditions, detect abnormal measurements and record
-telemetry and fault events.
+## Project Architecture
 
-## Planned Features
+```text
+simple-satellite/
+├── data/
+│   └── telemetry/
+├── docs/
+├── src/
+│   ├── main.py
+│   ├── satellite.py
+│   ├── telemetry.py
+│   ├── monitoring.py
+│   ├── fault_manager.py
+│   ├── packet.py
+│   ├── ground_station.py
+│   └── logger.py
+├── tests/
+│   ├── test_fault_manager.py
+│   ├── test_ground_station.py
+│   ├── test_packet.py
+│   └── test_telemetry.py
+└── README.md
+```
 
-- Multiple satellite simulation
-- Telemetry generation
-- Temperature and battery monitoring
-- Satellite health status evaluation
-- Fault and warning detection
-- Telemetry data logging
-- Mission health reports
-- Automated testing
+## Requirements
 
-## Initial Simulation Configuration
+- Python 3.10 or later
+- No external Python packages required
 
-Three fictional satellites will be simulated.
+## Installation
 
-Initial monitoring thresholds:
+Clone the repository:
 
-| Measurement | Normal Range |
-|---|---|
-| Temperature | 0–40 °C |
-| Battery | 30–100% |
-| Solar output | 0–100 W |
-| Signal strength | 0–100% |
+```bash
+git clone https://github.com/zakir-ahmed0/simple-satellite.git
+cd simple-satellite
+```
 
-Temperature at or above 45 °C will trigger a
-critical status and warning.
+Create a virtual environment:
 
-Battery below 30% will trigger a critical status
-and a fault event.
+```bash
+python -m venv .venv
+```
 
-These are illustrative simulation parameters,
-not real spacecraft operating specifications.
+Activate it on Windows PowerShell:
+
+```powershell
+.venv\Scripts\Activate.ps1
+```
+
+## Run the Simulation
+
+```bash
+python -m src.main
+```
+
+The simulation runs five cycles across three satellites.
+
+During cycle three, faults are injected. During cycle four, normal telemetry is restored.
+
+## Run Unit Tests
+
+```bash
+python -m unittest discover -s tests -v
+```
+
+**Latest test result:** 30 tests passed.
+
+## Generated Data
+
+The simulation generates:
+
+- `data/telemetry/telemetry.csv` — satellite telemetry readings and health status.
+- `data/telemetry/communication.log` — timestamped packet reception and rejection events.
+
+These runtime files are excluded from Git.
+
+## Current Limitations
+
+- This is a software simulation, not a real satellite communication system.
+- Telemetry values are simulated rather than obtained from physical hardware.
+- CRC32 detects accidental corruption but does not provide cryptographic security.
+- Weak-signal injection is demonstrated, but weak signal is not currently included in health-status evaluation.
+- No real radio, satellite hardware or ground-station connection is implemented.
 
 ## Technologies
 
-- Python 3
-- Object-Oriented Programming
-- CSV and JSON
+- Python
+- Object-oriented programming
+- JSON
+- CSV
+- CRC32
+- Unit testing
 - Git and GitHub
-- Automated Testing
 
-## Project Goals
+## Project Goal
 
-The goal is to develop a modular, testable and
-well-documented satellite telemetry simulation
-using Python.
+This project is part of my journey towards embedded software engineering, with a particular interest in aerospace and satellite systems. This is purely written in python cause i wanted one big project for my python proficiency
 
-## Disclaimer
+It provides a foundation for exploring lower-level programming, embedded C, hardware interfaces, communication protocols and real-time systems.
 
-This is an educational software simulation.
-It is not designed or validated for controlling
-real spacecraft or operational aerospace systems.
+---
+
+**Status:** Completed initial simulation and unit-testing implementation.
+
+**PS** : In Future i would love to develop a small and cute interface displaying satellites in a small space-y themed home 🚀 :) 
+
+Thank you For Reading!!

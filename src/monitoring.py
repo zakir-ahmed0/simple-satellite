@@ -13,6 +13,7 @@ def evaluate_satellite_health(satellite):
 
         if satellite.temperature >= 45:
             status = "CRITICAL"
+            fault_events.append("OVERHEATING")
         else:
             status = "WARNING"
 

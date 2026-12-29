@@ -1,4 +1,15 @@
-.venv/
+# Python
 __pycache__/
-*.pyc
-.env
+*.py[cod]
+*.pyo
+
+# Virtual environment
+.venv/
+venv/
+
+# IDE
+.vscode/
+
+# Generated telemetry and logs
+data/telemetry/*.csv
+data/telemetry/*.log
