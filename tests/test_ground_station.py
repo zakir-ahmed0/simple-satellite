@@ -273,8 +273,8 @@ class TestGroundStation(unittest.TestCase):
 
         encoded_packet = json.dumps(packet)
 
-        with self.assertRaises(ValueError):
-            decode_packet(encode_packet)
+        with self.assertRaisesRegex(ValueError, "Packet checksum is missing"):
+            decode_packet(encoded_packet)
 
     def test_invalid_checksum_type(self):
         packet = {
@@ -303,3 +303,29 @@ class TestGroundStation(unittest.TestCase):
 
         with self.assertRaises(ValueError):
             decode_packet(encoded_packet)
+
+    def test_missing_first_packet_detection(self):
+            station = GroundStation()
+
+            telemetry = {
+                "temperature": 28.5,
+                "battery": 85.2,
+                "solar_output": 72.4,
+                "signal_strength": 91.0
+            }
+
+            packet_2 = encode_packet("SAT-001", 2, telemetry)
+            packet_3 = encode_packet("SAT-001", 3, telemetry)
+
+            result_2 = station.receive_packet(packet_2)
+            result_3 = station.receive_packet(packet_3)
+
+            self.assertTrue(result_2)
+            self.assertTrue(result_3)
+
+            self.assertEqual(
+                station.communication_errors,
+                ["SAT-001: 1 packet(s) missing before sequence 2"]
+            )
+
+            self.assertEqual(station.last_sequence["SAT-001"], 3)

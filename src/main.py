@@ -87,7 +87,10 @@ for cycle in range(1, 6):
 
         health_report = evaluate_satellite_health(satellite)
 
-        satellite_logger.log_telemetry(satellite, cycle)
+
+        if received:
+
+            satellite_logger.log_telemetry(satellite, cycle)
 
         fault_definitions = {
             "LOW_BATTERY": (

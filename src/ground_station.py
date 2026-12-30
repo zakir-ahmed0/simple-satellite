@@ -69,18 +69,19 @@ class GroundStation:
         satellite_id = packet["satellite_id"]
         sequence = packet["sequence"]
 
-        if satellite_id in self.last_sequence:
+        if satellite_id not in self.last_sequence:
+            expected_sequence = 1
+        else:
             if sequence <= self.last_sequence[satellite_id]:
                 self.communication_errors.append(
                     f"{satellite_id}: Duplicate or out-of-order packet {sequence}"
                 )
                 return False
 
-        
-        if satellite_id in self.last_sequence:
             expected_sequence = self.last_sequence[satellite_id] + 1
 
-            if sequence > expected_sequence:
+
+        if sequence > expected_sequence:
                 missing_count = sequence - expected_sequence
 
                 error_message = (
