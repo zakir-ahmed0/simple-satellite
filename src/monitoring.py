@@ -16,7 +16,7 @@ def evaluate_satellite_health(satellite):
     elif satellite.temperature > 40:
         status = "WARNING"
         alerts.append(
-            f"[WARNING] {satellite.satellite_id}:"
+            f"[WARNING] {satellite.satellite_id}: "
             f"Temperature is high: {satellite.temperature}°C"
         )
 

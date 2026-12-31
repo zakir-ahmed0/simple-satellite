@@ -1,6 +1,6 @@
 # Simple Satellite — Satellite Telemetry & Fault Monitoring Simulator
 
-This is my first Python based Main Project to demonstrate my python skills  and so i have developed my first major python project which is a  satellite telemetry simulation project designed to explore software engineering concepts used in aerospace and embedded systems.
+This is my first Python based Main Project to demonstrate my python skills  and so i have made  a  satellite telemetry simulation system designed to explore software engineering concepts used in aerospace and embedded systems.
 
 Simple Satellite simulates three satellites transmitting telemetry to a ground station that detects corrupted, missing, duplicate and out-of-order packets.
 
@@ -84,7 +84,7 @@ python -m src.main
 
 The simulation runs five cycles across three satellites.
 
-During cycle three, faults are injected. During cycle four, normal telemetry is restored.
+During cycle two , faults are injected. During cycle four, normal telemetry is restored.
 
 ## Run Unit Tests
 
