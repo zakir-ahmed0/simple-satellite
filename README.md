@@ -84,7 +84,9 @@ python -m src.main
 
 The simulation runs five cycles across three satellites.
 
-During cycle two , faults are injected. During cycle four, normal telemetry is restored.
+During cycle two, one packet is corrupted. 
+During cycle three, satellite faults are injected. 
+During cycle four, normal telemetry is restored.
 
 ## Run Unit Tests
 
