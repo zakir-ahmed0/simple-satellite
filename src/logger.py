@@ -6,8 +6,8 @@ from datetime import datetime, timezone
 
 class SatelliteLogger:
 
-    def __init__(self):
-        self.data_directory = Path("data/telemetry")
+    def __init__(self, data_directory="data/telemetry"):
+        self.data_directory = Path(data_directory)
         self.data_directory.mkdir(parents=True, exist_ok=True)
 
         self.telemetry_file = self.data_directory / "telemetry.csv"

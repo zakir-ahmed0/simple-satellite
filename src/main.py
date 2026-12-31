@@ -1,3 +1,4 @@
+import json
 from src.satellite import Satellite
 from src.monitoring import evaluate_satellite_health
 from src.telemetry import generate_telemetry, inject_fault
@@ -36,7 +37,7 @@ sequence_numbers = {
 for cycle in range(1, 6):
 
     print(f"\n{'=' * 45}")
-    print(f"SIMULATON CYCLE: {cycle}")
+    print(f"SIMULATION CYCLE: {cycle}")
     print(f"{'=' * 45}")
 
     for satellite in satellites:
@@ -70,7 +71,26 @@ for cycle in range(1, 6):
             telemetry_data
         )
 
-        received = ground_station.receive_packet(encoded_packet)
+        packet_to_send = encoded_packet
+
+        if cycle == 2 and satellite.satellite_id == "SAT-003":
+            corrupted_packet = json.loads(encoded_packet)
+
+            corrupted_packet["battery"] = 12.3
+
+            packet_to_send = json.dumps(corrupted_packet)
+
+            print(
+                f"COMMUNICATION FAULT: Corrupted packet from "
+                f"{satellite.satellite_id}"
+            )
+
+        received = ground_station.receive_packet(packet_to_send)
+
+        if received:
+            print("Ground Station: Packet accepted")
+        else:
+            print("Ground Station: Packet rejected")
 
         if received:
             satellite_logger.log_communication(

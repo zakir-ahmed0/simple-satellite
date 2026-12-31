@@ -2,7 +2,9 @@
 
 This is my first Python based Main Project to demonstrate my python skills  and so i have developed my first major python project which is a  satellite telemetry simulation project designed to explore software engineering concepts used in aerospace and embedded systems.
 
-The simulation models three satellites generating telemetry data, transmitting packets to a simulated ground station, detecting system faults and recording telemetry history.
+Simple Satellite simulates three satellites transmitting telemetry to a ground station that detects corrupted, missing, duplicate and out-of-order packets.
+
+Built entirely in Python, this project explores software engineering concepts relevant to aerospace and embedded systems, including telemetry processing, packet validation, data integrity, fault monitoring and communication logging.
 
 ## Features
 
@@ -16,7 +18,7 @@ The simulation models three satellites generating telemetry data, transmitting p
 - **Ground station validation:** Checks packet structure, data types, telemetry ranges and sequence numbers.
 - **Communication monitoring:** Detects duplicate, out-of-order and missing packets.
 - **Persistent logging:** Records telemetry in CSV format and communication events in a timestamped log.
-- **Unit testing:** Includes 30 passing unit tests.
+- **Unit testing:** Includes 46 passing unit tests.
 
 ## Project Architecture
 
@@ -26,6 +28,7 @@ simple-satellite/
 │   └── telemetry/
 ├── docs/
 ├── src/
+│   ├── __init__.py
 │   ├── main.py
 │   ├── satellite.py
 │   ├── telemetry.py
@@ -37,8 +40,13 @@ simple-satellite/
 ├── tests/
 │   ├── test_fault_manager.py
 │   ├── test_ground_station.py
+│   ├── test_logger.py
+│   ├── test_monitoring.py
 │   ├── test_packet.py
+│   ├── test_satellite.py
 │   └── test_telemetry.py
+├── .gitignore
+├── requirements.txt
 └── README.md
 ```
 
@@ -84,7 +92,7 @@ During cycle three, faults are injected. During cycle four, normal telemetry is 
 python -m unittest discover -s tests -v
 ```
 
-**Latest test result:** 30 tests passed.
+**Latest test result:** 46 tests passed.
 
 ## Generated Data
 
